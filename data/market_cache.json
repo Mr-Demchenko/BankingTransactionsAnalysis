@@ -1,0 +1,4 @@
+{
+  "currency_rates": {"USD": 90.0, "EUR": 100.0},
+  "stock_prices": {"AAPL": 150.0, "AMZN": 120.0, "GOOGL": 130.0, "MSFT": 300.0, "TSLA": 200.0}
+}
