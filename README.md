@@ -33,7 +33,7 @@ user_settings.json   валюты и акции пользователя
 poetry install
 ```
 
-Создайте `.env` из `.env_template`, если требуется изменить адреса API или тайм-аут.
+Скопируйте `.env_template` в `.env`, если требуется изменить адреса API или тайм-аут.
 Секретные ключи в репозиторий добавлять не следует.
 
 ## Запуск
@@ -54,6 +54,8 @@ poetry run python -m src.main "2021-12-31" --page events --period Y
 
 ```bash
 poetry run pytest --cov=src
+poetry run ruff check .
+poetry run black --check .
 ```
 
 ## Примечание о данных

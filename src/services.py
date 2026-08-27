@@ -66,9 +66,7 @@ def simple_search(data: pd.DataFrame | Iterable[dict[str, Any]], query: str) -> 
     return to_json(result)
 
 
-PHONE_PATTERN = re.compile(
-    r"(?<!\d)(?:\+7|8)[\s(-]*\d{3}[)\s-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}(?!\d)"
-)
+PHONE_PATTERN = re.compile(r"(?<!\d)(?:\+7|8)[\s(-]*\d{3}[)\s-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}(?!\d)")
 
 
 def phone_number_search(data: pd.DataFrame | Iterable[dict[str, Any]]) -> str:

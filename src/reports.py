@@ -6,7 +6,6 @@ import json
 import logging
 from datetime import datetime
 from functools import wraps
-from pathlib import Path
 from typing import Any, Callable, TypeVar, overload
 
 import pandas as pd
@@ -60,7 +59,7 @@ def _three_month_expenses(data: pd.DataFrame, date: str | datetime | None) -> pd
     frame = data.copy()
     dates = parse_date_series(frame["Дата операции"])
     amounts = pd.to_numeric(frame["Сумма платежа"], errors="coerce").fillna(0.0)
-    end_of_day = end.normalize() + pd.Timedelta(days=1) - pd.Timedelta(microseconds=1)
+    end_of_day = end.normalize() + pd.DateOffset(days=1) - pd.DateOffset(microseconds=1)
     selected = frame.loc[dates.between(start, end_of_day) & (amounts < 0)].copy()
     selected["date"] = dates.loc[selected.index]
     selected["expense"] = amounts.loc[selected.index].abs()

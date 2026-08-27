@@ -75,12 +75,14 @@ def parse_date(value: str | datetime | pd.Timestamp) -> pd.Timestamp:
     return pd.Timestamp(result)
 
 
-def date_range(date: str | datetime | pd.Timestamp, period: str = "M") -> tuple[pd.Timestamp, pd.Timestamp]:
+def date_range(
+    date: str | datetime | pd.Timestamp, period: str = "M"
+) -> tuple[pd.Timestamp, pd.Timestamp]:
     """Вернуть начало и конец диапазона W/M/Y/ALL."""
     end = parse_date(date)
     period = period.upper()
     if period == "W":
-        start = end.normalize() - pd.Timedelta(days=end.weekday())
+        start = end.normalize() - pd.DateOffset(days=end.weekday())
     elif period == "M":
         start = end.replace(day=1).normalize()
     elif period == "Y":
@@ -98,7 +100,7 @@ def filter_by_period(
     """Отфильтровать операции включительно по заданному диапазону."""
     start, end = date_range(date, period)
     dates = parse_date_series(data["Дата операции"])
-    end_of_day = end.normalize() + pd.Timedelta(days=1) - pd.Timedelta(microseconds=1)
+    end_of_day = end.normalize() + pd.DateOffset(days=1) - pd.DateOffset(microseconds=1)
     return data.loc[dates.between(start, end_of_day)].copy()
 
 
@@ -120,7 +122,9 @@ def get_currency_rates(currencies: Iterable[str]) -> list[dict[str, Any]]:
     timeout = float(os.getenv("REQUEST_TIMEOUT", "8"))
     url = os.getenv("CURRENCY_API_URL", "https://api.frankfurter.app/latest")
     try:
-        response = requests.get(url, params={"from": "RUB", "to": ",".join(symbols)}, timeout=timeout)
+        response = requests.get(
+            url, params={"from": "RUB", "to": ",".join(symbols)}, timeout=timeout
+        )
         response.raise_for_status()
         rates = response.json().get("rates", {})
     except (requests.RequestException, ValueError, TypeError) as error:
