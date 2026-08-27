@@ -22,7 +22,8 @@ def run() -> None:
     parser.add_argument("--period", choices=("W", "M", "Y", "ALL"), default="M")
     args = parser.parse_args()
     configure_logging()
-    print(main_page(args.date) if args.page == "main" else events_page(args.date, args.period))
+    page = main_page(args.date) if args.page == "main" else events_page(args.date, args.period)
+    print(page)
 
 
 if __name__ == "__main__":

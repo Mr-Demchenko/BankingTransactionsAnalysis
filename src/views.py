@@ -113,8 +113,12 @@ def events_page(
     income["amount"] = income["Сумма платежа"]
 
     special_names = {"Наличные", "Переводы"}
-    transfers = expense.loc[expense["Категория"].isin(special_names)].groupby("Категория")["amount"].sum()
-    main_expenses = expense.loc[~expense["Категория"].isin(special_names)].groupby("Категория")["amount"].sum()
+    transfers = (
+        expense.loc[expense["Категория"].isin(special_names)].groupby("Категория")["amount"].sum()
+    )
+    main_expenses = (
+        expense.loc[~expense["Категория"].isin(special_names)].groupby("Категория")["amount"].sum()
+    )
     sorted_expenses = main_expenses.sort_values(ascending=False)
     top = sorted_expenses.head(7)
     other = sorted_expenses.iloc[7:].sum()
