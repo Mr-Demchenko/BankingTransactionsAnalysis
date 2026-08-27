@@ -9,3 +9,5 @@ htmlcov/
 data/operations.xlsx
 reports/*.json
 !reports/.gitkeep
+
+.DS_Store
